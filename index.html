@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahrat Alnoor Landscape LLC | Garden & Landscaping Experts</title>
+<style>
+  :root{
+    --green-900:#173a1c;
+    --green-800:#1f4d24;
+    --green-700:#2b6b30;
+    --green-600:#357a3a;
+    --gold-500:#f6cf4d;
+    --gold-400:#f9dd7a;
+    --cream:#fbf9f2;
+    --ink:#16211a;
+    --muted:#5c6b5f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:'Trebuchet MS','Segoe UI',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(23,58,28,0.92);
+    backdrop-filter:blur(6px);
+    transition:padding .3s ease;
+  }
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;}
+  .brand-mark{
+    width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--gold-500);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  .brand-text .name{font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;}
+  .brand-text .tag{font-size:11px;color:var(--gold-400);letter-spacing:2px;text-transform:uppercase;}
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    color:#eef4ea;font-family:'Trebuchet MS',sans-serif;font-size:14px;
+    font-weight:600;letter-spacing:.4px;position:relative;padding-bottom:4px;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold-500);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--gold-500);color:var(--green-900)!important;
+    padding:10px 20px;border-radius:30px;font-weight:700!important;
+    font-size:13px!important;
+  }
+  .nav-cta::after{display:none;}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(246,207,77,0.15), transparent 45%),
+      linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 55%, var(--green-600) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:26px 26px;
+    opacity:.5;
+  }
+  .hero-leaf{
+    position:absolute;font-size:340px;opacity:.08;right:-60px;top:-40px;
+    transform:rotate(15deg);pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:140px 24px 100px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--gold-400);font-family:'Trebuchet MS',sans-serif;
+    font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--gold-500);display:inline-block;}
+  .hero h1{
+    color:#fff;font-size:52px;line-height:1.15;font-weight:700;margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--gold-500);}
+  .hero p.lead{
+    color:#dce8dc;font-size:17px;max-width:480px;margin-bottom:34px;font-family:'Trebuchet MS',sans-serif;
+  }
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px;border-radius:32px;font-family:'Trebuchet MS',sans-serif;
+    font-weight:700;font-size:14px;letter-spacing:.5px;display:inline-flex;
+    align-items:center;gap:8px;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--gold-500);color:var(--green-900);box-shadow:0 10px 25px rgba(246,207,77,0.3);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(246,207,77,0.4);}
+  .btn-outline{border:2px solid rgba(255,255,255,0.4);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px);}
+
+  .hero-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;padding:34px;backdrop-filter:blur(8px);
+  }
+  .hero-card h3{color:var(--gold-400);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .stat{color:#fff;}
+  .stat .num{font-size:32px;font-weight:700;color:var(--gold-500);font-family:'Trebuchet MS',sans-serif;}
+  .stat .lbl{font-size:12px;color:#cfe0cf;text-transform:uppercase;letter-spacing:1px;font-family:'Trebuchet MS',sans-serif;}
+
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    color:#cfe0cf;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-family:'Trebuchet MS',sans-serif;
+  }
+  .scroll-cue span{width:1px;height:32px;background:linear-gradient(var(--gold-500),transparent);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{opacity:.2;}50%{opacity:1;}100%{opacity:.2;}}
+
+  /* Section headings */
+  .section{padding:100px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 60px;}
+  .section-head .eyebrow{color:var(--green-700);justify-content:center;}
+  .section-head .eyebrow::before{background:var(--green-700);}
+  .section-head h2{font-size:38px;color:var(--green-900);margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-family:'Trebuchet MS',sans-serif;font-size:15.5px;}
+  .bg-alt{background:#f2f0e2;}
+
+  /* Services */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;
+  }
+  .service-card{
+    background:#fff;border-radius:18px;padding:36px 28px;
+    box-shadow:0 6px 24px rgba(23,58,28,0.06);
+    border:1px solid rgba(23,58,28,0.06);
+    transition:transform .3s ease, box-shadow .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .service-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--green-700),var(--gold-500));
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .service-card:hover{transform:translateY(-8px);box-shadow:0 16px 34px rgba(23,58,28,0.14);}
+  .service-card:hover::before{transform:scaleX(1);}
+  .icon-badge{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-500),var(--gold-400));
+    display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px;
+  }
+  .service-card h3{font-size:19px;color:var(--green-900);margin-bottom:10px;}
+  .service-card p{color:var(--muted);font-family:'Trebuchet MS',sans-serif;font-size:14.5px;}
+
+  /* About */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .about-visual{
+    background:linear-gradient(150deg,var(--green-700),var(--green-900));
+    border-radius:22px;min-height:380px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual .glyph{font-size:150px;opacity:.9;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));}
+  .about-visual::after{
+    content:"";position:absolute;bottom:-40px;right:-40px;width:180px;height:180px;
+    border-radius:50%;background:rgba(246,207,77,0.15);
+  }
+  .about-copy .eyebrow{color:var(--green-700);}
+  .about-copy .eyebrow::before{background:var(--green-700);}
+  .about-copy h2{font-size:34px;color:var(--green-900);margin-bottom:18px;}
+  .about-copy p{color:var(--muted);font-family:'Trebuchet MS',sans-serif;margin-bottom:16px;font-size:15.5px;}
+  .check-list{list-style:none;margin-top:22px;}
+  .check-list li{
+    display:flex;align-items:center;gap:12px;margin-bottom:12px;
+    font-family:'Trebuchet MS',sans-serif;color:var(--ink);font-size:14.5px;
+  }
+  .check-list li::before{
+    content:"✓";width:24px;height:24px;border-radius:50%;background:var(--green-700);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+  }
+
+  /* Why us / stats band */
+  .band{
+    background:linear-gradient(135deg,var(--green-900),var(--green-700));
+    padding:64px 0;
+  }
+  .band-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;
+  }
+  .band-grid .num{font-size:40px;color:var(--gold-500);font-weight:700;font-family:'Trebuchet MS',sans-serif;}
+  .band-grid .lbl{color:#e2ecdf;font-family:'Trebuchet MS',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:6px;}
+
+  /* Gallery */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .gallery-item{
+    aspect-ratio:1/1;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;font-size:52px;
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .gallery-item span{position:relative;z-index:2;}
+  .gallery-item::after{
+    content:attr(data-label);position:absolute;bottom:14px;left:14px;right:14px;
+    color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:13px;z-index:2;
+  }
+  .gallery-item::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%);z-index:1;}
+  .g1{background:linear-gradient(160deg,#3c8a41,#1f4d24);}
+  .g2{background:linear-gradient(160deg,#e9c34a,#c79a2a);}
+  .g3{background:linear-gradient(160deg,#4f9c53,#255228);}
+  .g4{background:linear-gradient(160deg,#2b6b30,#173a1c);}
+
+  /* Testimonial */
+  .testi-wrap{
+    background:#fff;border-radius:22px;padding:50px;box-shadow:0 10px 30px rgba(23,58,28,0.08);
+    max-width:760px;margin:0 auto;text-align:center;position:relative;
+  }
+  .testi-wrap .quote-mark{font-size:70px;color:var(--gold-500);font-family:Georgia,serif;line-height:0;}
+  .testi-wrap p{font-size:19px;color:var(--green-900);margin:20px 0 22px;font-style:italic;}
+  .testi-wrap .who{font-family:'Trebuchet MS',sans-serif;font-weight:700;color:var(--green-700);font-size:14px;}
+
+  /* Contact */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;
+  }
+  .contact-card{
+    background:linear-gradient(150deg,var(--green-900),var(--green-700));
+    border-radius:22px;padding:44px;color:#fff;
+  }
+  .contact-card h3{font-size:24px;margin-bottom:24px;color:var(--gold-500);}
+  .contact-row{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start;}
+  .contact-row .ic{
+    width:42px;height:42px;border-radius:50%;background:rgba(246,207,77,0.15);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  }
+  .contact-row .txt{font-family:'Trebuchet MS',sans-serif;font-size:14.5px;color:#e6efe4;}
+  .contact-row .txt strong{display:block;color:#fff;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;color:var(--gold-400);}
+
+  .form-card{background:#fff;border-radius:22px;padding:44px;box-shadow:0 10px 30px rgba(23,58,28,0.08);}
+  .form-card h3{color:var(--green-900);font-size:22px;margin-bottom:22px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;font-weight:700;color:var(--green-800);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+  .form-group input,.form-group textarea{
+    width:100%;padding:13px 16px;border-radius:10px;border:1.5px solid #e2ddc9;
+    font-family:'Trebuchet MS',sans-serif;font-size:14px;background:#faf9f3;
+    transition:border-color .2s ease;
+  }
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--green-700);}
+  .form-submit{
+    width:100%;padding:15px;border:none;border-radius:32px;background:var(--green-700);
+    color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:.5px;cursor:pointer;transition:background .2s ease;
+  }
+  .form-submit:hover{background:var(--green-800);}
+
+  /* Footer */
+  footer{background:var(--green-900);color:#cfe0cf;padding:50px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .footer-brand .brand-mark{border-color:var(--gold-500);}
+  .footer-brand-text{color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;letter-spacing:1px;}
+  footer p.desc{font-family:'Trebuchet MS',sans-serif;font-size:13.5px;color:#a9c0a8;max-width:320px;}
+  footer h4{color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:14px;margin-bottom:16px;letter-spacing:1px;text-transform:uppercase;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;}
+  footer ul li a:hover{color:var(--gold-500);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:#87a186;
+  }
+
+  /* Floating WhatsApp */
+  .whatsapp-fab{
+    position:fixed;bottom:26px;right:26px;z-index:999;
+    width:58px;height:58px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;
+    box-shadow:0 8px 20px rgba(37,211,102,0.4);
+    animation:float 2.6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  @media(max-width:900px){
+    nav{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;padding-top:120px;}
+    .hero h1{font-size:38px;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+    .band-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark">🌿</div>
+      <div class="brand-text">
+        <div class="name">Zahrat Alnoor</div>
+        <div class="tag">Landscape LLC</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-leaf">🌿</div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Landscaping & Garden Care · Dubai, UAE</div>
+      <h1>We Design Gardens That <span>Grow With You</span></h1>
+      <p class="lead">Zahrat Alnoor Landscape LLC brings your outdoor and indoor spaces to life — from lush garden landscaping to low-maintenance artificial grass, pots, pebbles and everyday plant care.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">✉ Request a Free Quote</a>
+        <a href="tel:+971507654519" class="btn btn-outline">📞 +971 50 765 4519</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Why Zahrat Alnoor</h3>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">5+</div><div class="lbl">Services Offered</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Client Focused</div></div>
+        <div class="stat"><div class="num">In</div><div class="lbl">& Outdoor Experts</div></div>
+        <div class="stat"><div class="num">24h</div><div class="lbl">Fast Response</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>Scroll</div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">What We Do</div>
+      <h2>Our Services</h2>
+      <p>Full-service landscaping — from planning and planting to ongoing maintenance — tailored for homes, offices and villas across the UAE.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon-badge">🌱</div>
+        <h3>Indoor & Outdoor Plants</h3>
+        <p>A curated range of healthy indoor and outdoor plants selected to suit your space, light and climate.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon-badge">🪴</div>
+        <h3>Pots & Pebbles</h3>
+        <p>Decorative pots, planters and premium pebbles to finish your garden or interior with style.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon-badge">🌳</div>
+        <h3>Garden Landscaping</h3>
+        <p>Complete garden design and landscaping — from concept to installation — built around your vision.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon-badge">✂️</div>
+        <h3>Garden Maintenance</h3>
+        <p>Regular trimming, watering, feeding and upkeep to keep your garden healthy and looking its best.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon-badge">🟢</div>
+        <h3>Artificial Grass</h3>
+        <p>Premium, low-maintenance artificial turf that stays green all year — perfect for the UAE climate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="glyph">🌿</div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">About Us</div>
+        <h2>Rooted in Quality, Grown Through Care</h2>
+        <p>Zahrat Alnoor Landscape LLC is a UAE-based landscaping company led by Managing Director Zahir Ullah, dedicated to transforming homes and businesses with greenery that lasts.</p>
+        <p>We handle every stage of your outdoor project — from the first plant selection to long-term maintenance — so your garden always looks its best, with minimal effort on your part.</p>
+        <ul class="check-list">
+          <li>Personalized landscaping consultations</li>
+          <li>Quality plants, pots and materials</li>
+          <li>Reliable, ongoing garden maintenance</li>
+          <li>Serving villas, homes and offices across the UAE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="container">
+    <div class="band-grid">
+      <div><div class="num">5</div><div class="lbl">Core Services</div></div>
+      <div><div class="num">A-Z</div><div class="lbl">Project Handling</div></div>
+      <div><div class="num">UAE</div><div class="lbl">Wide Coverage</div></div>
+      <div><div class="num">★★★★★</div><div class="lbl">Client Satisfaction</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">A Glimpse</div>
+      <h2>Our Green Work</h2>
+      <p>A look at the kind of greenery, textures and finishes we bring to every project.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1" data-label="Garden Landscaping"><span>🌳</span></div>
+      <div class="gallery-item g2" data-label="Pots & Pebbles"><span>🪴</span></div>
+      <div class="gallery-item g3" data-label="Indoor Plants"><span>🌿</span></div>
+      <div class="gallery-item g4" data-label="Artificial Grass"><span>🟢</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-alt">
+  <div class="container">
+    <div class="testi-wrap">
+      <div class="quote-mark">"</div>
+      <p>Zahrat Alnoor transformed our villa garden completely — professional, punctual, and the plants they chose have thrived ever since.</p>
+      <div class="who">— A Happy Client, Dubai</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's Start Your Garden Project</h2>
+      <p>Reach out for a free consultation and quote — we're happy to visit your space and plan it with you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Contact Details</h3>
+        <div class="contact-row">
+          <div class="ic">👤</div>
+          <div class="txt"><strong>Managing Director</strong>Zahir Ullah</div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">📱</div>
+          <div class="txt"><strong>WhatsApp / Phone</strong>+971 50 765 4519</div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">✉️</div>
+          <div class="txt"><strong>Email</strong>zahratalnoor@gmail.com</div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">📍</div>
+          <div class="txt"><strong>P.O. Box</strong>19204, United Arab Emirates</div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">🕐</div>
+          <div class="txt"><strong>Working Hours</strong>Sat – Thu, 8:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you! We will get back to you shortly.');">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+971 ..." required>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <input type="text" placeholder="e.g. Garden Landscaping">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-mark">🌿</div>
+          <div class="footer-brand-text">ZAHRAT ALNOOR LANDSCAPE LLC</div>
+        </div>
+        <p class="desc">Full-service landscaping and garden care company bringing green, thoughtfully designed outdoor and indoor spaces to homes and businesses across the UAE.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Indoor & Outdoor Plants</a></li>
+          <li><a href="#services">Pots & Pebbles</a></li>
+          <li><a href="#services">Garden Landscaping</a></li>
+          <li><a href="#services">Garden Maintenance</a></li>
+          <li><a href="#services">Artificial Grass</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>+971 50 765 4519</li>
+          <li>zahratalnoor@gmail.com</li>
+          <li>P.O. Box 19204, UAE</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Zahrat Alnoor Landscape LLC. All rights reserved.</div>
+      <div>Managing Director: Zahir Ullah</div>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" href="https://wa.me/971507654519" target="_blank" aria-label="Chat on WhatsApp">💬</a>
+
+</body>
+</html>

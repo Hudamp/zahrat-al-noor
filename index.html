@@ -27,6 +27,7 @@
   h1,h2,h3,h4{font-family:'Trebuchet MS','Segoe UI',sans-serif;}
   a{text-decoration:none;color:inherit;}
   img{max-width:100%;display:block;}
+  svg{display:block;}
   .container{max-width:1180px;margin:0 auto;padding:0 24px;}
 
   /* Header */
@@ -176,15 +177,46 @@
     display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
   }
   .about-visual{
-    background:linear-gradient(150deg,var(--green-700),var(--green-900));
-    border-radius:22px;min-height:380px;position:relative;overflow:hidden;
+    position:relative;
+    background:linear-gradient(150deg,var(--green-700) 0%,var(--green-900) 100%);
+    border-radius:24px;min-height:420px;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
+    box-shadow:0 20px 50px rgba(23,58,28,0.25);
   }
-  .about-visual .glyph{font-size:150px;opacity:.9;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));}
+  .about-visual .ring{
+    position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.12);
+  }
+  .about-visual .ring.r1{width:340px;height:340px;}
+  .about-visual .ring.r2{width:260px;height:260px;}
+  .about-visual .texture{
+    position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+  }
   .about-visual::after{
-    content:"";position:absolute;bottom:-40px;right:-40px;width:180px;height:180px;
-    border-radius:50%;background:rgba(246,207,77,0.15);
+    content:"";position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;
+    border-radius:50%;background:rgba(246,207,77,0.16);
   }
+  .about-visual::before{
+    content:"";position:absolute;top:-60px;left:-60px;width:160px;height:160px;
+    border-radius:50%;background:rgba(255,255,255,0.05);
+  }
+  .about-logo-badge{
+    position:relative;z-index:3;
+    width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+    border:2px solid var(--gold-500);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 10px rgba(246,207,77,0.08), 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .about-tagline{
+    position:absolute;bottom:26px;left:26px;right:26px;z-index:3;
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(6px);border-radius:14px;padding:16px 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .about-tagline .num{color:var(--gold-500);font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:22px;}
+  .about-tagline .txt{color:#e6efe4;font-family:'Trebuchet MS',sans-serif;font-size:12px;line-height:1.4;}
   .about-copy .eyebrow{color:var(--green-700);}
   .about-copy .eyebrow::before{background:var(--green-700);}
   .about-copy h2{font-size:34px;color:var(--green-900);margin-bottom:18px;}
@@ -216,15 +248,20 @@
   }
   .gallery-item{
     aspect-ratio:1/1;border-radius:16px;
-    display:flex;align-items:center;justify-content:center;font-size:52px;
-    color:#fff;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;
   }
-  .gallery-item span{position:relative;z-index:2;}
+  .gallery-item:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(23,58,28,0.25);}
+  .gallery-item .icon-wrap{
+    position:relative;z-index:2;width:74px;height:74px;
+  }
   .gallery-item::after{
     content:attr(data-label);position:absolute;bottom:14px;left:14px;right:14px;
-    color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:13px;z-index:2;
+    color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:12.5px;z-index:2;
+    text-align:center;letter-spacing:.3px;
   }
-  .gallery-item::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%);z-index:1;}
+  .gallery-item::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5) 5%,transparent 55%);z-index:1;}
   .g1{background:linear-gradient(160deg,#3c8a41,#1f4d24);}
   .g2{background:linear-gradient(160deg,#e9c34a,#c79a2a);}
   .g3{background:linear-gradient(160deg,#4f9c53,#255228);}
@@ -402,7 +439,23 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-visual">
-        <div class="glyph">🌿</div>
+        <div class="texture"></div>
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="about-logo-badge">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 88 C50 88 50 60 50 45" stroke="#f6cf4d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M50 62 C40 58 32 48 32 36 C44 36 50 46 50 58" fill="#f9dd7a"/>
+            <path d="M50 62 C60 58 68 48 68 36 C56 36 50 46 50 58" fill="#f6cf4d"/>
+            <path d="M50 44 C43 40 38 32 38 22 C48 22 50 32 50 44" fill="#f9dd7a"/>
+            <path d="M50 44 C57 40 62 32 62 22 C52 22 50 32 50 44" fill="#f6cf4d"/>
+            <ellipse cx="50" cy="20" rx="7" ry="10" fill="#fff3cf"/>
+          </svg>
+        </div>
+        <div class="about-tagline">
+          <div class="num">A–Z</div>
+          <div class="txt">Full landscaping care — design, planting and ongoing maintenance, handled end to end.</div>
+        </div>
       </div>
       <div class="about-copy">
         <div class="eyebrow">About Us</div>
@@ -439,10 +492,61 @@
       <p>A look at the kind of greenery, textures and finishes we bring to every project.</p>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-item g1" data-label="Garden Landscaping"><span>🌳</span></div>
-      <div class="gallery-item g2" data-label="Pots & Pebbles"><span>🪴</span></div>
-      <div class="gallery-item g3" data-label="Indoor Plants"><span>🌿</span></div>
-      <div class="gallery-item g4" data-label="Artificial Grass"><span>🟢</span></div>
+
+      <div class="gallery-item g1" data-label="Garden Landscaping">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 80 80" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="62" cy="20" r="8" fill="#f9dd7a"/>
+            <path d="M0 66 Q40 50 80 66 L80 80 L0 80 Z" fill="#1f4d24"/>
+            <path d="M20 66 C10 66 6 58 12 52 C10 44 20 40 26 44 C30 36 44 38 46 48 C54 46 60 54 54 60 C58 66 52 70 46 66 Z" fill="#4f9c53"/>
+            <path d="M46 66 C40 66 36 60 40 56 C38 50 46 46 50 50 C54 44 64 46 64 54 C70 54 72 62 66 66 Z" fill="#357a3a"/>
+            <rect x="16" y="60" width="4" height="16" rx="1.5" fill="#c79a2a"/>
+            <ellipse cx="18" cy="58" rx="9" ry="6" fill="#6bb56f"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="gallery-item g2" data-label="Pots & Pebbles">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 80 80" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="70" rx="8" ry="3" fill="#8a6a1c" opacity=".5"/>
+            <ellipse cx="18" cy="70" rx="6" ry="2.4" fill="#8a6a1c" opacity=".4"/>
+            <ellipse cx="62" cy="72" rx="7" ry="2.6" fill="#8a6a1c" opacity=".4"/>
+            <path d="M26 46 L54 46 L50 74 L30 74 Z" fill="#f4e3ae"/>
+            <path d="M26 46 L54 46 L52 52 L28 52 Z" fill="#e9c34a"/>
+            <path d="M40 46 C30 46 26 36 30 28 C26 22 34 14 40 20 C46 14 54 22 50 28 C54 36 50 46 40 46 Z" fill="#2b6b30"/>
+            <path d="M40 46 C40 34 40 26 40 18" stroke="#1f4d24" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="gallery-item g3" data-label="Indoor Plants">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 80 80" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 52 L52 52 L48 76 L32 76 Z" fill="#e8e2c9"/>
+            <path d="M28 52 L52 52 L50 58 L30 58 Z" fill="#d8cfa8"/>
+            <path d="M40 54 C40 40 40 30 40 16" stroke="#255228" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 42 C28 42 22 32 26 22 C34 24 40 32 40 42 Z" fill="#4f9c53"/>
+            <path d="M40 30 C50 30 56 20 52 12 C44 14 40 22 40 30 Z" fill="#6bb56f"/>
+            <path d="M40 42 C50 40 56 30 52 22 C44 24 40 34 40 42 Z" fill="#357a3a"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="gallery-item g4" data-label="Artificial Grass">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 80 80" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="50" width="60" height="22" rx="3" fill="#2b6b30"/>
+            <rect x="10" y="50" width="60" height="6" rx="3" fill="#4f9c53"/>
+            <path d="M18 50 L15 30 L21 30 L20 50 Z" fill="#6bb56f"/>
+            <path d="M28 50 L26 24 L32 26 L31 50 Z" fill="#4f9c53"/>
+            <path d="M38 50 L37 30 L43 30 L42 50 Z" fill="#6bb56f"/>
+            <path d="M48 50 L46 24 L52 26 L51 50 Z" fill="#4f9c53"/>
+            <path d="M58 50 L57 30 L63 30 L62 50 Z" fill="#6bb56f"/>
+          </svg>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
